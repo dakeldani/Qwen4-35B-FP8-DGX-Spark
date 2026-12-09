@@ -6,13 +6,16 @@
 IMAGE="${IMAGE:-tensorfold:source}"
 CONTAINER_NAME="${CONTAINER_NAME:-qwen4-35b-a3b-fp8}"
 
-# Optional Cyber-Frost variant: 0 (default, Qwen4-35B-A3B) | 1 (Blackfrost-AI/Cyber-Frost-35B-FP8)
+# Optional cyber variant: 0 (default, Qwen4-35B-A3B) | 1 (Blackfrost-AI/Dark-Frost-35B-FP8, dani 2026-12-09)
 CYBER="${CYBER:-0}"
 # Model precision: fp8 (default) | bf16 (opt-in, ignored when CYBER=1)
 MODEL_PRECISION="${MODEL_PRECISION:-fp8}"
 if [[ "$CYBER" == "1" ]]; then
-  MODEL_ID="${MODEL_ID:-Blackfrost-AI/Cyber-Frost-35B-FP8}"
-  SERVED_NAME="${SERVED_NAME:-Cyber-Frost-35B-FP8}"
+  # Default cyber flavor = Dark-Frost (dani 2026-12-09). The DFlash2 drafter below is
+  # Cyber-Frost's own: Dark-Frost ships no drafter of its own, so its acceptance on
+  # Dark-Frost weights is UNMEASURED. A drafter-less boot is available via DFLASH=0.
+  MODEL_ID="${MODEL_ID:-Blackfrost-AI/Dark-Frost-35B-FP8}"
+  SERVED_NAME="${SERVED_NAME:-Dark-Frost-35B-FP8}"
   DFLASH_MODEL="${DFLASH_MODEL:-Blackfrost-AI/Cyber-Frost-35B-DFlash2}"
 else
   case "$MODEL_PRECISION" in
