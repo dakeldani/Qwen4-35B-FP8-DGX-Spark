@@ -109,7 +109,10 @@ if [[ ! -f "$SNAPSHOT_DIR/chat_template.jinja" ]] && ! grep -q '"chat_template"'
   fi
 fi
 
-if (( ! DRY )) && [[ "$MODE" == restart ]] && docker ps -a --format '{{.Names}}' | grep -qx "$CONTAINER_NAME"; then
+# (2026-12-15) a leftover container with the same name — left stopped (not removed) by a bare
+# `docker stop` or an earlier ad-hoc run — makes `docker run --name` fail with
+# "container name already in use". Clean it up in start mode too, not only restart.
+if (( ! DRY )) && docker ps -a --format '{{.Names}}' | grep -qx "$CONTAINER_NAME"; then
   ./stop.sh
 fi
 
